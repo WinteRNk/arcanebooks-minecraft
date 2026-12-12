@@ -1,0 +1,13 @@
+name: ArcaneBooks
+version: '1.0.5-demo'
+main: arcane.paper.ArcaneBooks
+bootstrapper: arcane.paper.Bootstrap
+api-version: '26.2'
+description: Catálogo y demostración de encantamientos para Paper.
+permissions:
+  arcanebooks.view:
+    description: Consultar el catálogo de ArcaneBooks.
+    default: true
+  arcanebooks.demo:
+    description: Obtener libros o equipos de demostración.
+    default: op

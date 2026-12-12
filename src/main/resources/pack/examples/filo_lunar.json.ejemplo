@@ -1,0 +1,8 @@
+{
+  "nombre": "Filo Lunar",
+  "plantilla": "dano_extra",
+  "nivel_maximo": 3,
+  "coste_yunque": 2,
+  "dano_base": 1,
+  "dano_por_nivel": 0.5
+}

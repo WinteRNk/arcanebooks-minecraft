@@ -1,0 +1,6 @@
+{
+  "nombre": "Planeo Azul",
+  "plantilla": "vuelo_rasante",
+  "nivel_maximo": 3,
+  "coste_yunque": 2
+}

@@ -1,0 +1,20 @@
+{
+  "description": {
+    "text": "Acecho"
+  },
+  "anvil_cost": 2,
+  "weight": 1,
+  "max_level": 2,
+  "supported_items": "minecraft:bow",
+  "slots": [
+    "mainhand"
+  ],
+  "min_cost": {
+    "base": 10,
+    "per_level_above_first": 8
+  },
+  "max_cost": {
+    "base": 35,
+    "per_level_above_first": 8
+  }
+}

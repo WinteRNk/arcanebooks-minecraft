@@ -1,0 +1,32 @@
+{
+  "anvil_cost": 2,
+  "weight": 1,
+  "max_level": 5,
+  "supported_items": "#minecraft:swords",
+  "slots": [
+    "mainhand"
+  ],
+  "min_cost": {
+    "base": 10,
+    "per_level_above_first": 8
+  },
+  "max_cost": {
+    "base": 35,
+    "per_level_above_first": 8
+  },
+  "exclusive_set": "#arcanebooks:extras_dano",
+  "effects": {
+    "minecraft:damage": [
+      {
+        "effect": {
+          "type": "minecraft:add",
+          "value": {
+            "type": "minecraft:linear",
+            "base": 1,
+            "per_level_above_first": 0.5
+          }
+        }
+      }
+    ]
+  }
+}

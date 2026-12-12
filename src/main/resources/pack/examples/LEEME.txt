@@ -1,0 +1,40 @@
+ARCANEBOOKS | AÑADIR ENCANTAMIENTOS
+
+1. Copia planeo_azul.json.ejemplo o filo_lunar.json.ejemplo en esta carpeta.
+2. Cambia el nombre de la copia a mi_encantamiento.json.
+3. Edita el archivo con el Bloc de notas y guárdalo como UTF-8.
+4. Reinicia Paper por completo.
+5. Abre /arcanebooks para ver tus libros.
+   Un administrador puede obtener un libro haciendo clic en el catálogo
+   o con /arcanebooks demo mi_encantamiento.
+
+El nombre del archivo identifica el encantamiento. Usa minúsculas, números
+y guiones bajos. Conserva el nombre del archivo si el encantamiento ya está
+en un mundo. Puedes cambiar el nombre visible editando 'nombre'.
+
+CAMPOS
+  nombre             Texto que verás en el libro.
+  plantilla          Identificador de un efecto disponible (ver lista).
+  nivel_maximo       Opcional. Entero de 1 al máximo de la plantilla.
+  coste_yunque       Opcional. Factor de coste de 1 a 10. El yunque calcula
+                     el coste final según el nivel y los trabajos previos.
+  dano_base          Opcional, solo para dano_extra. De 0 a 5, en puntos
+                     de daño (2 puntos = 1 corazón).
+  dano_por_nivel     Opcional, solo para dano_extra. De 0 a 5 puntos
+                     adicionales por cada nivel después de nivel I.
+
+PLANTILLAS (máximo)
+  veta_viva (3), tala (3), atraccion (Imán, 2), conservacion (2),
+  excavacion (2), corte_limpio (1), siembra (2), cosecha (3),
+  caminante (2), brasa (2), agarre (2), hemorragia (2), acecho (2),
+  ultimo_aliento (3), vuelo_rasante (3), alcance (5),
+  garfio (3), poda (2), cizalla (3), destilacion (2),
+  dano_extra (5, espadas, incompatible con Filo, Castigo y Perdición).
+
+Cada plantilla conserva sus objetos compatibles. El archivo te permite
+crear variantes de las mecánicas incluidas. Para diseñar una mecánica
+nueva fuera de estas plantillas se necesitan efectos nativos de un
+datapack de Minecraft o una ampliación del mod.
+
+Si un archivo falla, busca su nombre en logs/latest.log.
+

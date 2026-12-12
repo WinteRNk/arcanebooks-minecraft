@@ -1,0 +1,20 @@
+{
+  "description": {
+    "text": "Último Aliento"
+  },
+  "anvil_cost": 2,
+  "weight": 1,
+  "max_level": 3,
+  "supported_items": "#minecraft:enchantable/chest_armor",
+  "slots": [
+    "chest"
+  ],
+  "min_cost": {
+    "base": 10,
+    "per_level_above_first": 8
+  },
+  "max_cost": {
+    "base": 35,
+    "per_level_above_first": 8
+  }
+}
