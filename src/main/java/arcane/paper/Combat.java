@@ -14,24 +14,24 @@ import org.bukkit.inventory.ItemStack;
 final class Combat implements Listener {
     private final ArcaneBooks plugin;
     private final Books books;
-    private final Map<UUID,Long> bleeding = new HashMap<>();
-    private final Map<UUID,ChargedHit> chargedHits = new HashMap<>();
+    private final Map<UUID, Long> bleeding = new HashMap<>();
+    private final Map<UUID, ChargedHit> chargedHits = new HashMap<>();
     private int attackTick;
 
     private record ChargedHit(UUID target, int level) {}
-    private final Map<Monster,Set<UUID>> ambushed=new WeakHashMap<>();
+    private final Map<Monster, Set<UUID>> ambushed = new WeakHashMap<>();
 
-    Combat(ArcaneBooks plugin,Books books) { this.plugin=plugin; this.books=books; }
+    Combat(ArcaneBooks plugin, Books books) { this.plugin = plugin; this.books = books; }
 
-    @EventHandler(ignoreCancelled=true,priority=EventPriority.HIGH)
+    @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGH)
     public void damage(EntityDamageByEntityEvent event) {
-        if (!(event.getEntity() instanceof LivingEntity victim) || event.getFinalDamage()<=0) return;
+        if (!(event.getEntity() instanceof LivingEntity victim) || event.getFinalDamage() <= 0) return;
         if (victim instanceof Monster mob && event.getDamager() instanceof AbstractArrow arrow && arrow.getShooter() instanceof Player shooter) {
-            ItemStack weapon=arrow.getWeapon();
-            if (weapon==null || weapon.getType()!=Material.BOW || shooter.equals(mob.getTarget())) return;
-            int level=books.level(weapon,"acecho");
-            if (level>0 && ambushed.computeIfAbsent(mob,ignored -> new HashSet<>()).add(shooter.getUniqueId()))
-                event.setDamage(event.getDamage()+.75*level);
+            ItemStack weapon = arrow.getWeapon();
+            if (weapon == null || weapon.getType() != Material.BOW || shooter.equals(mob.getTarget())) return;
+            int level = books.level(weapon, "acecho");
+            if (level > 0 && ambushed.computeIfAbsent(mob, ignored -> new HashSet<>()).add(shooter.getUniqueId()))
+                event.setDamage(event.getDamage() + .75 * level);
         }
     }
 
@@ -79,29 +79,29 @@ final class Combat implements Listener {
         }
     }
 
-    @EventHandler(ignoreCancelled=true,priority=EventPriority.HIGHEST)
+    @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGHEST)
     public void fatal(EntityDamageEvent event) {
-        if (!(event.getEntity() instanceof Player player) || event.getFinalDamage()<player.getHealth()
-            || event.getCause()==EntityDamageEvent.DamageCause.KILL || event.getCause()==EntityDamageEvent.DamageCause.VOID) return;
-        var inventory=player.getInventory();
-        if (inventory.getItemInMainHand().getType()==Material.TOTEM_OF_UNDYING
-            || inventory.getItemInOffHand().getType()==Material.TOTEM_OF_UNDYING) return;
-        var chest=inventory.getChestplate();
-        int remaining=books.consume(chest,"ultimo_aliento");
-        if (remaining<0) return;
+        if (!(event.getEntity() instanceof Player player) || event.getFinalDamage() < player.getHealth()
+            || event.getCause() == EntityDamageEvent.DamageCause.KILL || event.getCause() == EntityDamageEvent.DamageCause.VOID) return;
+        var inventory = player.getInventory();
+        if (inventory.getItemInMainHand().getType() == Material.TOTEM_OF_UNDYING
+            || inventory.getItemInOffHand().getType() == Material.TOTEM_OF_UNDYING) return;
+        var chest = inventory.getChestplate();
+        int remaining = books.consume(chest, "ultimo_aliento");
+        if (remaining < 0) return;
         inventory.setChestplate(chest);
-        var health=player.getAttribute(Attribute.MAX_HEALTH);
-        double maximum=health==null?20:health.getValue();
-        // Keep a small real hit so vanilla can finish the mace's post-hit effects.
-        double retainedDamage=0;
+        var health = player.getAttribute(Attribute.MAX_HEALTH);
+        double maximum = health == null ? 20 : health.getValue();
+        // Conserva un golpe real pequeño para que Minecraft complete los efectos de la maza.
+        double retainedDamage = 0;
         if (event instanceof EntityDamageByEntityEvent hit && hit.getDamager() instanceof Player attacker
-                && attacker.getInventory().getItemInMainHand().getEnchantmentLevel(org.bukkit.enchantments.Enchantment.WIND_BURST)>0) {
+                && attacker.getInventory().getItemInMainHand().getEnchantmentLevel(org.bukkit.enchantments.Enchantment.WIND_BURST) > 0) {
             event.setDamage(Math.min(event.getDamage(), Math.min(1, maximum / 4)));
-            retainedDamage=event.getFinalDamage();
+            retainedDamage = event.getFinalDamage();
         } else event.setCancelled(true);
         player.setHealth(Math.min(maximum, 6 + retainedDamage));
-        player.sendActionBar(Component.text(remaining==0?"Último Aliento se agotó":"Último Aliento · "+remaining+" cargas",NamedTextColor.GOLD));
-        player.getWorld().spawnParticle(Particle.TOTEM_OF_UNDYING,player.getLocation().add(0,1,0),24,.35,.55,.35,.15);
-        player.getWorld().playSound(player.getLocation(),Sound.ITEM_TOTEM_USE,.7f,1.15f);
+        player.sendActionBar(Component.text(remaining == 0 ? "Último Aliento se agotó" : "Último Aliento · " + remaining + " cargas", NamedTextColor.GOLD));
+        player.getWorld().spawnParticle(Particle.TOTEM_OF_UNDYING, player.getLocation().add(0, 1, 0), 24, .35, .55, .35, .15);
+        player.getWorld().playSound(player.getLocation(), Sound.ITEM_TOTEM_USE, .7f, 1.15f);
     }
 }

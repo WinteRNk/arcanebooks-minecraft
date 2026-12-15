@@ -1,0 +1,5 @@
+name: ArcaneToolChecks
+version: '1'
+main: arcane.checks.ToolChecks
+api-version: '26.2'
+depend: [ArcaneBooks]

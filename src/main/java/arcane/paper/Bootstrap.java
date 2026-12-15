@@ -11,19 +11,18 @@ public final class Bootstrap implements PluginBootstrap {
     @Override
     public void bootstrap(BootstrapContext context) {
         try (var jar = FileSystems.newFileSystem(context.getPluginSource())) {
-            var pack = CustomBooks.pack(jar.getPath("/pack"),context.getDataDirectory());
-            context.getLifecycleManager().registerEventHandler(LifecycleEvents.DATAPACK_DISCOVERY,event -> {
+            var pack = CustomBooks.pack(jar.getPath("/pack"), context.getDataDirectory());
+            context.getLifecycleManager().registerEventHandler(LifecycleEvents.DATAPACK_DISCOVERY, event -> {
                 try {
-                    var discovered=event.registrar().discoverPack(pack,"libros",cfg -> cfg
+                    var discovered = event.registrar().discoverPack(pack, "libros", cfg -> cfg
                         .title(Component.text("ArcaneBooks")).autoEnableOnServerStart(true));
-                    if (discovered==null) throw new IllegalStateException("Paper rechazó el datapack de ArcaneBooks");
+                    if (discovered == null) throw new IllegalStateException("Paper rechazó el datapack de ArcaneBooks");
                 } catch (IOException e) {
-                    throw new IllegalStateException("No se pudo habilitar el datapack de ArcaneBooks",e);
+                    throw new IllegalStateException("No se pudo habilitar el datapack de ArcaneBooks", e);
                 }
             });
         } catch (IOException e) {
-            throw new IllegalStateException("No se pudo preparar el registro de ArcaneBooks",e);
+            throw new IllegalStateException("No se pudo preparar el registro de ArcaneBooks", e);
         }
     }
 }
-

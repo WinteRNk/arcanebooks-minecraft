@@ -1,5 +1,5 @@
 name: ArcaneBooks
-version: '1.0.5-demo'
+version: '1.0.7-demo'
 main: arcane.paper.ArcaneBooks
 bootstrapper: arcane.paper.Bootstrap
 api-version: '26.2'
