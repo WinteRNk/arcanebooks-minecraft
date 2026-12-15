@@ -15,5 +15,3 @@ Con JDK 25 y Maven, ejecuta `mvn clean package`. Paper proporciona las dependenc
 ## Verificación
 
 Sigue siendo una demo: no define cómo se consiguen los libros en supervivencia. Consulta [PRUEBAS.md](PRUEBAS.md) para distinguir las comprobaciones automatizadas de las pruebas manuales.
-
-Proyecto independiente de Winter’s Lab.
